@@ -6,14 +6,16 @@ import java.sql.SQLException;
 
 public class ConexionBD {
 
-    private static final String DIR = "";
-    private static final String USR = "";
-    private static final String CLV = "";
+    private static final String URL = "jdbc:mysql://localhost:(AGREGAR IP)/Koshertag_gym";
+    private static final String USUARIO = "root";
+    private static final String CLAVE = "";
 
-    private ConexionBD() { }
+    private ConexionBD() {
+
+    }
 
     public static Connection conexion() throws SQLException {
-        return DriverManager.getConnection(DIR, USR, CLV);
+        return DriverManager.getConnection(URL, USUARIO, CLAVE);
     }
 
 }
