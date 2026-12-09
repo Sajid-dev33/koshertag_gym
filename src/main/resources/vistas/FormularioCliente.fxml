@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.koshertag.controller.FormularioClienteController"
+      stylesheets="@estilos.css"
+      styleClass="raiz"
+      spacing="14"
+      prefWidth="580">
+
+    <padding>
+        <Insets top="20" right="24" bottom="20" left="24"/>
+    </padding>
+
+    <Label fx:id="lblTitulo" text="Registrar cliente" styleClass="titulo"/>
+
+    <!-- Datos comunes de Cliente -->
+    <GridPane hgap="12" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints minWidth="150"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="RUT" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtRut" promptText="Ej.: 12345678-5" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Nombre" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNombre" promptText="Nombre completo" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Edad" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtEdad" promptText="Entre 13 y 99" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Peso (kg)" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtPeso" promptText="Entre 30 y 150" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Fecha de inicio" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <!-- Al cambiar la fecha, el controlador recalcula la fecha de caducidad (inicio mas 10 meses). -->
+        <DatePicker fx:id="dpFechaInicio" onAction="#onFechaInicioCambiada" maxWidth="Infinity"
+                    GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Fecha de caducidad" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <!-- Solo lectura: se calcula sola, no se escribe a mano. -->
+        <TextField fx:id="txtFechaCaducidad" editable="false" focusTraversable="false"
+                   promptText="Se calcula automáticamente" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+        <Label text="Estado" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <!-- Al registrar queda en Registrado y el controlador lo deshabilita; al editar se habilita. -->
+        <ComboBox fx:id="cmbEstado" value="Registrado" maxWidth="Infinity"
+                  GridPane.rowIndex="6" GridPane.columnIndex="1">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <String fx:value="Registrado"/>
+                    <String fx:value="Activo"/>
+                    <String fx:value="Inactivo"/>
+                </FXCollections>
+            </items>
+        </ComboBox>
+
+        <Label text="Tipo de membresía" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+        <!-- RF6: al elegir el tipo, el controlador habilita solo los datos propios de ese tipo. -->
+        <ComboBox fx:id="cmbTipo" onAction="#onTipoSeleccionado" promptText="Seleccione un tipo" maxWidth="Infinity"
+                  GridPane.rowIndex="7" GridPane.columnIndex="1">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <String fx:value="Estándar"/>
+                    <String fx:value="Estudiante"/>
+                </FXCollections>
+            </items>
+        </ComboBox>
+    </GridPane>
+
+    <!-- Datos propios del tipo Estandar -->
+    <VBox fx:id="boxEstandar" spacing="8" disable="true" styleClass="caja-tipo">
+        <padding>
+            <Insets top="10" right="12" bottom="10" left="12"/>
+        </padding>
+        <Label text="Datos del plan Estándar" styleClass="etiqueta-seccion"/>
+        <GridPane hgap="12" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints minWidth="150"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <Label text="Nivel de intensidad" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cmbIntensidad" promptText="Seleccione" maxWidth="Infinity"
+                      GridPane.rowIndex="0" GridPane.columnIndex="1">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Bajo"/>
+                        <String fx:value="Medio"/>
+                        <String fx:value="Alto"/>
+                    </FXCollections>
+                </items>
+            </ComboBox>
+
+            <Label text="Plan de suplementación" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cmbSuplementacion" promptText="Seleccione" maxWidth="Infinity"
+                      GridPane.rowIndex="1" GridPane.columnIndex="1">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Sí"/>
+                        <String fx:value="No"/>
+                    </FXCollections>
+                </items>
+            </ComboBox>
+        </GridPane>
+    </VBox>
+
+    <!-- Datos propios del tipo Estudiante -->
+    <VBox fx:id="boxEstudiante" spacing="8" disable="true" styleClass="caja-tipo">
+        <padding>
+            <Insets top="10" right="12" bottom="10" left="12"/>
+        </padding>
+        <Label text="Datos del plan Estudiante" styleClass="etiqueta-seccion"/>
+        <GridPane hgap="12" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints minWidth="150"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <Label text="Certificado de alumno" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cmbCertificado" promptText="Seleccione" maxWidth="Infinity"
+                      GridPane.rowIndex="0" GridPane.columnIndex="1">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Sí"/>
+                        <String fx:value="No"/>
+                    </FXCollections>
+                </items>
+            </ComboBox>
+
+            <Label text="Bloque horario" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cmbBloqueHorario" promptText="Seleccione" maxWidth="Infinity"
+                      GridPane.rowIndex="1" GridPane.columnIndex="1">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Mañana"/>
+                        <String fx:value="Tarde"/>
+                        <String fx:value="Noche"/>
+                    </FXCollections>
+                </items>
+            </ComboBox>
+        </GridPane>
+    </VBox>
+
+    <!-- Entrenador: elegir uno existente o registrar uno nuevo en ese momento (C4) -->
+    <VBox spacing="8" styleClass="caja-tipo">
+        <padding>
+            <Insets top="10" right="12" bottom="10" left="12"/>
+        </padding>
+        <Label text="Entrenador asignado" styleClass="etiqueta-seccion"/>
+
+        <HBox spacing="18">
+            <!-- onModoEntrenadorCambiado muestra u oculta los campos del entrenador nuevo. -->
+            <!-- Los dos RadioButton comparten un ToggleGroup: el primero lo crea y el segundo lo referencia. -->
+            <RadioButton fx:id="rbExistente" text="Seleccionar existente" selected="true"
+                         onAction="#onModoEntrenadorCambiado">
+                <toggleGroup>
+                    <ToggleGroup fx:id="grupoEntrenador"/>
+                </toggleGroup>
+            </RadioButton>
+            <RadioButton fx:id="rbNuevo" text="Registrar nuevo" onAction="#onModoEntrenadorCambiado">
+                <toggleGroup>
+                    <fx:reference source="grupoEntrenador"/>
+                </toggleGroup>
+            </RadioButton>
+        </HBox>
+
+        <!-- Visible cuando se elige "Seleccionar existente". El controlador carga la lista desde el Repository. -->
+        <ComboBox fx:id="cmbEntrenador" promptText="Seleccione un entrenador" maxWidth="Infinity"/>
+
+        <!-- Visible solo cuando se elige "Registrar nuevo". El controlador cambia visible y managed a la vez. -->
+        <GridPane fx:id="gridEntrenadorNuevo" hgap="12" vgap="10" visible="false" managed="false">
+            <columnConstraints>
+                <ColumnConstraints minWidth="150"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <Label text="RUT del entrenador" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtRutEntrenador" promptText="Ej.: 9876543-3" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Nombre del entrenador" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtNombreEntrenador" promptText="Entre 3 y 30 caracteres" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Intensidad que dirige" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cmbIntensidadEntrenador" promptText="Seleccione" maxWidth="Infinity"
+                      GridPane.rowIndex="2" GridPane.columnIndex="1">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Bajo"/>
+                        <String fx:value="Medio"/>
+                        <String fx:value="Alto"/>
+                    </FXCollections>
+                </items>
+            </ComboBox>
+        </GridPane>
+    </VBox>
+
+    <!-- Mensajes de validacion: el controlador escribe aqui que dato corregir (C7). -->
+    <Label fx:id="lblMensaje" styleClass="mensaje-error" wrapText="true"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button fx:id="btnCancelar" text="Cancelar" onAction="#onCancelar" styleClass="boton-secundario"/>
+        <Button fx:id="btnGuardar" text="Guardar" onAction="#onGuardar" styleClass="boton-primario"/>
+    </HBox>
+</VBox>
