@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.koshertag.controller.PrincipalController"
+            stylesheets="@estilos.css"
+            styleClass="raiz"
+            prefWidth="940" prefHeight="600">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Parte superior: titulo, buscador y filtro por tipo -->
+    <top>
+        <VBox spacing="12">
+            <BorderPane.margin>
+                <Insets bottom="14"/>
+            </BorderPane.margin>
+
+            <Label text="Koshertag Gym" styleClass="titulo"/>
+            <Label text="Registro y administración de clientes" styleClass="subtitulo"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Buscar:"/>
+
+                <!-- RF3: sin boton. El controlador escucha los cambios del texto (textProperty) en initialize(). -->
+                <TextField fx:id="txtBuscar"
+                           promptText="RUT del cliente o datos del entrenador"
+                           prefWidth="360"/>
+
+                <Label text="Tipo:"/>
+
+                <!-- I3: Todos, Estandar y Estudiante. Se combina con el buscador en el controlador. -->
+                <ComboBox fx:id="cmbFiltroTipo" onAction="#onFiltrarPorTipo" value="Todos" prefWidth="150">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Todos"/>
+                            <String fx:value="Estándar"/>
+                            <String fx:value="Estudiante"/>
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Centro: tabla de clientes (RF2). Las columnas se rellenan en el controlador con setCellValueFactory. -->
+    <center>
+        <TableView fx:id="tblClientes" prefHeight="380">
+            <placeholder>
+                <Label text="No hay clientes para mostrar"/>
+            </placeholder>
+            <columns>
+                <TableColumn fx:id="colRut" text="RUT" prefWidth="120"/>
+                <TableColumn fx:id="colNombre" text="Nombre" prefWidth="190"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="100"/>
+                <TableColumn fx:id="colEntrenador" text="Entrenador" prefWidth="180"/>
+                <TableColumn fx:id="colEstado" text="Estado" prefWidth="110"/>
+                <TableColumn fx:id="colTarifa" text="Tarifa mensual" prefWidth="140"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <!-- Parte inferior: botones y mensajes -->
+    <bottom>
+        <VBox spacing="10">
+            <BorderPane.margin>
+                <Insets top="14"/>
+            </BorderPane.margin>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <!-- RF1: abre el formulario (vista secundaria) en modo registro. -->
+                <Button fx:id="btnRegistrar" text="Registrar cliente" onAction="#onRegistrar" styleClass="boton-primario"/>
+
+                <!-- RF4: abre el formulario con los datos del cliente seleccionado. -->
+                <Button fx:id="btnEditar" text="Editar" onAction="#onEditar" styleClass="boton-secundario"/>
+
+                <!-- RF5: pide confirmacion antes de eliminar. -->
+                <Button fx:id="btnEliminar" text="Eliminar" onAction="#onEliminar" styleClass="boton-peligro"/>
+            </HBox>
+
+            <!-- Mensajes para el usuario (exito o error al operar). -->
+            <Label fx:id="lblMensaje" styleClass="mensaje" wrapText="true"/>
+        </VBox>
+    </bottom>
+</BorderPane>
