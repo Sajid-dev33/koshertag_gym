@@ -18,7 +18,7 @@
 
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.koshertag.controller.FormularioClienteController"
+      fx:controller="cl.duoc.gestion.controlador.FormularioClienteController"
       stylesheets="@estilos.css"
       styleClass="raiz"
       spacing="14"
@@ -86,7 +86,7 @@
     </GridPane>
 
     <!-- Datos propios del tipo Estandar -->
-    <VBox fx:id="boxEstandar" spacing="8" disable="true" styleClass="caja-tipo">
+    <VBox fx:id="boxEstandar" spacing="8" styleClass="caja-tipo">
         <padding>
             <Insets top="10" right="12" bottom="10" left="12"/>
         </padding>
@@ -119,11 +119,24 @@
                     </FXCollections>
                 </items>
             </ComboBox>
+
+            <Label text="Invitados al mes (0 a 3)" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cmbInvitadosMes" promptText="Seleccione" maxWidth="Infinity"
+                      GridPane.rowIndex="2" GridPane.columnIndex="1">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="0"/>
+                        <String fx:value="1"/>
+                        <String fx:value="2"/>
+                        <String fx:value="3"/>
+                    </FXCollections>
+                </items>
+            </ComboBox>
         </GridPane>
     </VBox>
 
     <!-- Datos propios del tipo Estudiante -->
-    <VBox fx:id="boxEstudiante" spacing="8" disable="true" styleClass="caja-tipo">
+    <VBox fx:id="boxEstudiante" spacing="8" styleClass="caja-tipo">
         <padding>
             <Insets top="10" right="12" bottom="10" left="12"/>
         </padding>
@@ -153,6 +166,18 @@
                         <String fx:value="Mañana"/>
                         <String fx:value="Tarde"/>
                         <String fx:value="Noche"/>
+                    </FXCollections>
+                </items>
+            </ComboBox>
+
+            <Label text="Nivel de educación" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cmbNivelEducacion" promptText="Seleccione" maxWidth="Infinity"
+                      GridPane.rowIndex="2" GridPane.columnIndex="1">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Media"/>
+                        <String fx:value="Técnica"/>
+                        <String fx:value="Universitaria"/>
                     </FXCollections>
                 </items>
             </ComboBox>
