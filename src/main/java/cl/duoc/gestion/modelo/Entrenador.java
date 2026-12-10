@@ -1,71 +1,68 @@
 package cl.duoc.gestion.modelo;
 
+import cl.duoc.gestion.excepciones.ValidacionException;
+
+import java.util.Locale;
+
 public class Entrenador {
-    private String idEntrenador;
+    private String codigo;
+    private String rut;
     private String nombre;
-    private int aniosExperiencia;
-    private boolean activo;
+    private String intensidad;
 
-    public Entrenador() {}
-
-
-    public Entrenador(String idEntrenador, String nombre, int aniosExperiencia, boolean activo) {
-        setIdEntrenador(idEntrenador);
-        setNombre(nombre);
-        setAniosExperiencia(aniosExperiencia);
-        this.activo = activo;
+    public Entrenador(String rut, String nombre, String intensidad) {
+        this(null, rut, nombre, intensidad);
     }
 
-
-    public String getIdEntrenador() {
-        return idEntrenador;
-    }
-
-    public void setIdEntrenador(String idEntrenador) {
-        if (idEntrenador == null || idEntrenador.trim().isEmpty()) {
-            throw new IllegalArgumentException("El ID del entrenador es obligatorio.");
+    public Entrenador(String codigo, String rut, String nombre, String intensidad) {
+        if (codigo != null && !codigo.isBlank()) {
+            validarCodigo(codigo);
+            this.codigo = codigo.trim().toUpperCase(Locale.ROOT);
         }
-        this.idEntrenador = idEntrenador.trim();
+        setRut(rut);
+        setNombre(nombre);
+        setIntensidad(intensidad);
     }
 
-    public String getNombre() {
-        return nombre;
+    public String getCodigo() { return codigo; }
+    public String getRut() { return rut; }
+    public String getNombre() { return nombre; }
+    public String getIntensidad() { return intensidad; }
+
+    public void asignarCodigo(String codigo) {
+        if (this.codigo != null) {
+            throw new ValidacionException("el código de un entrenador registrado no se puede modificar");
+        }
+        validarCodigo(codigo);
+        this.codigo = codigo.trim().toUpperCase(Locale.ROOT);
+    }
+
+    public void setRut(String rut) {
+        this.rut = Cliente.validarRut(rut);
     }
 
     public void setNombre(String nombre) {
-        if (nombre == null || nombre.trim().isEmpty()) {
-            throw new IllegalArgumentException("El nombre del entrenador es obligatorio.");
+        if (nombre == null || nombre.trim().length() < 3 || nombre.trim().length() > 30) {
+            throw new ValidacionException("el nombre del entrenador debe tener entre 3 y 30 caracteres");
         }
         this.nombre = nombre.trim();
     }
 
-    public int getAniosExperiencia() {
-        return aniosExperiencia;
-    }
-
-    public void setAniosExperiencia(int aniosExperiencia) {
-        if (aniosExperiencia <= 0 || aniosExperiencia >= 70) {
-            throw new IllegalArgumentException("Los años de experiencia deben ser mayores a 0 y menores a 70.");
+    public void setIntensidad(String intensidad) {
+        if (intensidad == null || !intensidad.matches("Bajo|Medio|Alto")) {
+            throw new ValidacionException("la intensidad del entrenador debe ser Bajo, Medio o Alto");
         }
-        this.aniosExperiencia = aniosExperiencia;
+        this.intensidad = intensidad;
     }
 
-    public boolean isActivo() {
-        return activo;
+    private static void validarCodigo(String codigo) {
+        if (codigo == null || !codigo.trim().toUpperCase(Locale.ROOT).matches("ENT\\d{3}")) {
+            throw new ValidacionException("el código del entrenador debe tener formato ENT001");
+        }
     }
-
-    public void setActivo(boolean activo) {
-        this.activo = activo;
-    }
-
-
 
     @Override
     public String toString() {
-        return idEntrenador + " - " + nombre + (activo ? "" : " (Inactivo)");
+        return codigo == null ? nombre + " (nuevo)" : codigo + " - " + nombre;
     }
-
-
-
-
 }
