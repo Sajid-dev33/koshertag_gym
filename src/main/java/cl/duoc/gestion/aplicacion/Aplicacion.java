@@ -8,9 +8,9 @@ public class Aplicacion extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/vista/vista-clientes.fxml"));
+                getClass().getResource("/vista/vista-principal.fxml"));
         Scene scene = new Scene(loader.load(), 1050, 740);
-        stage.setTitle("Sistema de gestion de clientes");
+        stage.setTitle("Koshertag Gym - Gestión de clientes");
         stage.setScene(scene);
         stage.show();
     }
