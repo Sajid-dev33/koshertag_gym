@@ -1,6 +1,6 @@
+package cl.duoc.gestion.modelo;
+
 import cl.duoc.gestion.excepciones.ValidacionException;
-import cl.duoc.gestion.modelo.Cliente;
-import cl.duoc.gestion.modelo.Entrenador;
 
 import java.time.LocalDate;
 
@@ -24,7 +24,7 @@ public class Estandar extends Cliente {
 
     public void setNivelIntensidad(String nivelIntensidad) {
         if (nivelIntensidad == null || !nivelIntensidad.matches("Bajo|Medio|Alto")) {
-            throw new ValidacionException("la intensidad debe ser Bajo, Medio o Alto");
+            throw new ValidacionException("La intensidad debe ser Bajo, Medio o Alto.");
         }
         this.nivelIntensidad = nivelIntensidad;
     }
@@ -35,7 +35,7 @@ public class Estandar extends Cliente {
 
     public void setInvitadosMes(int invitadosMes) {
         if (invitadosMes < 0 || invitadosMes > 3) {
-            throw new ValidacionException("los invitados al mes deben ser entre 0 y 3");
+            throw new ValidacionException("Los invitados al mes deben ser entre 0 y 3.");
         }
         this.invitadosMes = invitadosMes;
     }
