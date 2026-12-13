@@ -8,7 +8,7 @@ public class Aplicacion extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/vista/vista-principal.fxml"));
+                getClass().getResource("/vistas/vista_principal.fxml"));
         Scene scene = new Scene(loader.load(), 1050, 740);
         stage.setTitle("Koshertag Gym - Gestión de clientes");
         stage.setScene(scene);
