@@ -16,7 +16,7 @@
 
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="cl.duoc.gestion.controlador.PrincipalController"
+            fx:controller="cl.duoc.gestion.controlador.VistaPrincipalControlador"
             stylesheets="@estilos.css"
             styleClass="raiz"
             prefWidth="940" prefHeight="600">
